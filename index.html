@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="manifest" href="manifest.json">
+    <title>Meu Repertório</title>
+</head>
+
+<body>
+
+    <h1>🎧 Meu Repertório</h1>
+
+    <h2>Filtros</h2>
+
+    <div>
+
+        Música:
+        <input type="text" id="filtroMusica">
+
+        Artista:
+        <input type="text" id="filtroArtista">
+
+        <br><br>
+
+        Ano:
+        <input type="number" id="anoMin" placeholder="Min">
+        até
+        <input type="number" id="anoMax" placeholder="Max">
+
+        <br><br>
+
+        BPM:
+        <input type="number" id="bpmMin" placeholder="Min">
+        até
+        <input type="number" id="bpmMax" placeholder="Max">
+
+        <br><br>
+
+        <!-- BOTÕES DE ORDENAÇÃO -->
+        <button id="btnBpm" onclick="toggleBpm()">
+            BPM ↑
+        </button>
+
+        <button id="btnAno" onclick="toggleAno()">
+            ANO ↑
+        </button>
+
+        <br><br>
+
+        Estilo:
+        <select id="filtroEstilo">
+            <option value="">Todos</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="filtrar()">
+            Filtrar
+        </button>
+
+    </div>
+
+    <hr>
+
+    <h2>Resultados</h2>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>Música</th>
+                <th>Artista</th>
+                <th>Tom</th>
+                <th>BPM</th>
+                <th>Ano</th>
+                <th>Estilo</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+
+        <tbody id="resultado"></tbody>
+
+    </table>
+
+    <script src="app.js"></script>
+    <script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+
+</html>
